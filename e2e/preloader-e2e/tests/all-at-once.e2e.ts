@@ -3,7 +3,6 @@ import { chunkComesFrom, chunkHoldsSegmentsFrom } from '../utils/app';
 import { expectRoundTrips } from '../utils/click-tests';
 import {
   CLICKABLE_ON_ALL_AT_ONCE,
-  NEVER_SHOWS_RESULT,
   ROUND_TRIPS_ON_MAIN,
   type Fixture,
 } from '../utils/fixtures';
@@ -22,7 +21,6 @@ import {
 import { expectResult, fixtureResult, startFixture } from '../utils/scenarios';
 
 const ALL_AT_ONCE = '/all-at-once/';
-const CLICKABLE = CLICKABLE_ON_ALL_AT_ONCE.filter((fixture) => !NEVER_SHOWS_RESULT[fixture.id]);
 
 const expectExpectedText = async (page: Page, fixture: Fixture) => {
   if (!fixture.expected) {
@@ -44,7 +42,7 @@ const clickEachFixtureCold = async (
   await recordSpeculativePreloads(page);
   const gate = await createGate(page);
   await openCold(page, gate, ALL_AT_ONCE);
-  for (const fixture of CLICKABLE) {
+  for (const fixture of CLICKABLE_ON_ALL_AT_ONCE) {
     const roundTrips = await countRoundTrips(
       page,
       gate,
@@ -97,7 +95,7 @@ test.describe('all at once', () => {
   test('sequential warm clicks: each click shows its result with no request', async ({ page }) => {
     const gate = await createGate(page);
     await openWarm(page, gate, ALL_AT_ONCE);
-    for (const fixture of CLICKABLE) {
+    for (const fixture of CLICKABLE_ON_ALL_AT_ONCE) {
       const roundTrips = await countRoundTrips(
         page,
         gate,
@@ -114,7 +112,7 @@ test.describe('all at once', () => {
     page,
   }) => {
     const [first, second] = ['single/task-chain', 'tree/task-chain'].map(
-      (id) => CLICKABLE.find((fixture) => fixture.id === id)!
+      (id) => CLICKABLE_ON_ALL_AT_ONCE.find((fixture) => fixture.id === id)!
     );
     await recordSpeculativePreloads(page);
     const gate = await createGate(page);
