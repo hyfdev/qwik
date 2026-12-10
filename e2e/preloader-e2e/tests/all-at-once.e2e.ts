@@ -17,6 +17,7 @@ import {
 import { expectResult, fixtureResult, startFixture } from '../utils/scenarios';
 
 const ALL_AT_ONCE = '/all-at-once/';
+const COLD_CLICK_LIMIT_MS = 20_000;
 
 const expectExpectedText = async (page: Page, fixture: Fixture) => {
   if (!fixture.expected) {
@@ -52,7 +53,7 @@ const clickEachFixtureCold = async (
 };
 
 test.describe('all at once', () => {
-  test.setTimeout(300_000);
+  test.setTimeout(CLICKABLE_ON_ALL_AT_ONCE.length * COLD_CLICK_LIMIT_MS);
 
   test('sequential cold clicks: each click shows its result in as many round trips as on its own page', async ({
     page,
